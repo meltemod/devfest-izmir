@@ -77,6 +77,9 @@ body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--
 .slot-conflict{border-left:3px solid #d93025;padding-left:9px}
 .conflict-warn{font-size:11px;color:#d93025;font-weight:500;margin-top:4px}
 @media(prefers-color-scheme:dark){.conflict-warn{color:#f28b82}.slot-conflict{border-left-color:#f28b82}}
+.talk-lang{font-size:11px;color:var(--text-muted);margin-top:3px}
+.talk-lang .flag{margin-right:3px}
+.talk-trans{font-size:11px;color:var(--text-muted);font-style:italic;margin-top:1px;opacity:.75}
 .rm-btn{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:none;color:var(--text-muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:2px}
 .rm-btn:hover,.rm-btn:active{border-color:#d93025;color:#d93025;background:#fce8e6}
 
@@ -110,15 +113,15 @@ body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--
     <span class="l1">D</span><span class="l2">e</span><span class="l3">v</span><span class="l4">F</span><span class="l5">e</span><span class="l6">s</span><span class="l1">t</span>
     <span class="header-title">İzmir '26</span>
   </div>
-  <div class="sub">5 Aralık 2026 · 08:15 – 17:45</div>
-  <div class="venue">Tepekule Kongre Merkezi, Bayraklı</div>
+  <div class="sub">5 Aralık / December 2026 · 08:15 – 17:45</div>
+  <div class="venue">Tepekule Kongre Merkezi / Congress Center, Bayraklı</div>
 </div>
 
-<div class="info-bar">Konuşmalara dokunarak kendi rotanı oluştur · <a href="https://devfestizmir.com/en" target="_blank" rel="noopener">devfestizmir.com</a></div>
+<div class="info-bar">Konuşmalara dokunarak kendi rotanı oluştur · Tap talks to build your route · <a href="https://devfestizmir.com/en" target="_blank" rel="noopener">devfestizmir.com</a></div>
 
 <div class="tabs">
-  <button class="tab active" data-tab="program">Rotam <span class="rotam-count" id="rotamCount"></span></button>
-  <button class="tab" data-tab="full">Full Program</button>
+  <button class="tab active" data-tab="program">Rotam / My Route <span class="rotam-count" id="rotamCount"></span></button>
+  <button class="tab" data-tab="full">Program</button>
 </div>
 
 <div class="section active" id="program"></div>
@@ -126,7 +129,7 @@ body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--
 
 <div class="kit">
   <h3>Keep in touch!</h3>
-  <div class="kit-sub">Bu uygulamayı yapan kişiyle bağlantı kur</div>
+  <div class="kit-sub">Bu uygulamayı yapan kişiyle bağlantı kur · Connect with the maker of this app</div>
   <div class="kit-name">Meltem Odabaş, PhD</div>
   <div class="kit-role">Researcher · AI-powered research pipelines</div>
   <a href="https://www.linkedin.com/in/meltem-odabas" target="_blank" rel="noopener" class="kit-link">
@@ -138,59 +141,59 @@ body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--
 
 <script>
 const SCHEDULE=[
-{time:"08:15",end:"09:30",dur:"75 dk",shared:true,talks:[{id:"reg",speaker:"Kayıt & Kahvaltı",title:"",room:"Tümü"}]},
-{time:"09:30",end:"10:15",dur:"45 dk",shared:true,talks:[{id:"key",speaker:"Keynote",title:"",room:"Tümü"}]},
-{time:"10:30",end:"11:15",dur:"45 dk",talks:[
-{id:"1a",speaker:"Lemi Orhan Ergin",title:"The Rebirth of Software Craftsmanship in the AI Era",room:"Anadolu"},
-{id:"1b",speaker:"Emre Hızlı",title:"Modern Angular",room:"Akdeniz"},
-{id:"1c",speaker:"Levent Kantaroğlu",title:"Beyond the Chatbox: Dynamic GenUI with Flutter & Maps",room:"Ege"},
-{id:"1d",speaker:"Omar Elcircevi",title:"Retrieval Is All You Need (Almost)",room:"Karadeniz"},
-{id:"1e",speaker:"Emre Özyörük",title:"Gemma'ya İzmirce Öğrettim: Kendi Modelini Kendi Laptopunda Eğitmek",room:"Marmara"}]},
-{time:"11:30",end:"12:00",dur:"30 dk",talks:[
-{id:"2a",speaker:"Nadir Kumbasar",title:"Feature Store'dan Inference'a: Uçtan Uca ML Platform Tasarımı",room:"Anadolu"},
-{id:"2b",speaker:"Alper Doğan",title:"AI-Powered Transformation: Reimagining Enterprise Modernization",room:"Akdeniz"},
-{id:"2c",speaker:"Esra Kadah",title:"Backyard Barista: Flutter & Cloud Run ile Multiplayer AI Oyunu",room:"Ege"},
-{id:"2d",speaker:"Bedirhan Gül",title:"Algının Diktatörlüğü: AI ile Ürün Geliştirirken Temsil ve Gerçeklik",room:"Karadeniz"},
-{id:"2e",speaker:"Burak Teke",title:"Managed Agents in Practice: Running AI Agents without Building the Infrastructure",room:"Marmara"}]},
-{time:"12:15",end:"12:45",dur:"30 dk",talks:[
-{id:"3a",speaker:"Burak Pastırmacı",title:"Building Real-Time Voice & Vision Agents with Gemini Live API",room:"Anadolu"},
-{id:"3b",speaker:"Oğuzhan Aslan",title:"Model is Not Enough: Managing Quality Gates, Intent Debt, and the Outer Loop",room:"Akdeniz"},
-{id:"3c",speaker:"Maxim Kachinkin",title:"The New Bottleneck: How AI Changed Mobile Development",room:"Ege"},
-{id:"3d",speaker:"Hamza Özgören",title:"B2B Marketing in the Age of AI",room:"Karadeniz"},
-{id:"3e",speaker:"Elif İrem Külcü",title:"Hayatımızı Otomatik Pilota Almak",room:"Marmara"}]},
-{time:"13:00",end:"13:30",dur:"30 dk",talks:[
-{id:"4a",speaker:"Prof. Dr. Sinan Alper",title:"Psikologlar Oyun Geliştirirse: Yapay Zekâ ile Yeni Olanaklar",room:"Anadolu"},
-{id:"4b",speaker:"A. Enes Turan",title:"Kubernetes for AI at Scale",room:"Akdeniz"},
-{id:"4c",speaker:"Onur Yılmaz",title:"Reklamdan Satışa bir Yapay Zekâ Sistemi Nasıl Kurduk?",room:"Ege"},
-{id:"4d",speaker:"Ezgi Erdem",title:"You Can Build Anything Now. Who Will Use It?",room:"Karadeniz"},
-{id:"4e",speaker:"Çiğdem Kadakoğlu",title:"Zero Trust Architecture for Azure Key Vault Management & Integration",room:"Marmara"}]},
-{time:"13:30",end:"14:00",dur:"30 dk",shared:true,talks:[{id:"lunch",speaker:"Öğle Yemeği & Networking",title:"",room:"Tümü"}]},
-{time:"14:00",end:"14:45",dur:"45 dk",talks:[
-{id:"5a",speaker:"Prof. Dr. Aytuğ Onan",title:"Büyük Dil Modellerinin Ötesinde: Üretken Yapay Zekânın Bugünü ve Geleceği",room:"Anadolu"},
-{id:"5b",speaker:"Batuhan Güngör",title:"Beyond Coding Agents: Building an Agentic Software Delivery Pipeline",room:"Akdeniz"},
-{id:"5c",speaker:"Koray Durudoğan",title:"From 1 to 1M Requests: Designing High-Traffic Systems",room:"Ege"},
-{id:"5d",speaker:"Chiraz Chahbani",title:"Vibe Coding: From Idea to Reality",room:"Karadeniz"},
-{id:"5e",speaker:"Ali Can Gündüz",title:"Yapay Zekâ Çağının Yeni Mesleği: Inference Engineering",room:"Marmara"}]},
-{time:"15:00",end:"15:30",dur:"30 dk",talks:[
-{id:"6a",speaker:"Prof. Dr. Mehmet Gökay Özerim",title:"Your AI, Our Future: Is AI Making Us More Individual or More Collective?",room:"Anadolu"},
-{id:"6b",speaker:"Cengiz Cemal Mataracı",title:"ChaosOPS with AI: From Failure to Fix?",room:"Akdeniz"},
-{id:"6c",speaker:"Mert Metin",title:"Securing AI Applications: High-Impact Risks from the OWASP AI",room:"Ege"},
-{id:"6d",speaker:"Ertekin Özturgut",title:"Toyota Türkiye'nin AI Dönüşümünden Dersler ve Rotamız",room:"Karadeniz"},
-{id:"6e",speaker:"Ege Kaan Işık",title:"Beyond the Cloud: On-Device Web LLM Inference with LiteRT-LM",room:"Marmara"}]},
-{time:"15:30",end:"15:50",dur:"20 dk",shared:true,talks:[{id:"net2",speaker:"Networking Molası",title:"",room:"Tümü"}]},
-{time:"15:50",end:"16:30",dur:"40 dk",talks:[
-{id:"7a",speaker:"Özgür Salgıncı",title:"The Agent Operating System",room:"Anadolu"},
-{id:"7b",speaker:"Önder Ceylan",title:"SWE-in-a-team: a Coding Benchmark for Software Factories",room:"Akdeniz"},
-{id:"7c",speaker:"Mert Polat",title:"The Day We Killed 100% of Our Pods",room:"Ege"},
-{id:"7d",speaker:"Selcan Atak",title:"From LLMs to Production Recommendation Systems",room:"Karadeniz"},
-{id:"7e",speaker:"Ziya Bozlar",title:"From Tutorials to Production: Becoming a Software Engineer While Still a Student",room:"Marmara"}]},
-{time:"16:45",end:"17:15",dur:"30 dk",talks:[
-{id:"8a",speaker:"Dr. Suphi Uçar",title:"Geliştiriciler için AI Çağında Hayatta Kalma Rehberi",room:"Anadolu"},
-{id:"8b",speaker:"Kürşat Dinç",title:"Prodüksiyonda AI Agent'lar: Chatbot Ekosisteminde Altyapı",room:"Akdeniz"},
-{id:"8c",speaker:"Mert Can Altın",title:"Interpreter'dan AOT'ye: Zod Neden Yavaştı",room:"Ege"},
-{id:"8d",speaker:"Şenay Yağmur Efe",title:"Kod Çalışıyor, Peki Ürün Hazır mı? Veri, AI ve Fikri Mülkiyet Riskleri",room:"Karadeniz"},
-{id:"8e",speaker:"Yaşar Karakaya",title:"TBD",room:"Marmara"}]},
-{time:"17:15",end:"17:45",dur:"30 dk",shared:true,talks:[{id:"close",speaker:"Kapanış & Çekiliş",title:"",room:"Tümü"}]}
+{time:"08:15",end:"09:30",dur:"75 dk / min",shared:true,talks:[{id:"reg",speaker:"Kayıt & Kahvaltı / Registration & Breakfast",title:"",room:"Tümü / All"}]},
+{time:"09:30",end:"10:15",dur:"45 dk / min",shared:true,talks:[{id:"key",speaker:"Keynote",title:"",room:"Tümü / All"}]},
+{time:"10:30",end:"11:15",dur:"45 dk / min",talks:[
+{id:"1a",speaker:"Lemi Orhan Ergin",title:"The Rebirth of Software Craftsmanship in the AI Era",room:"Anadolu",lang:"en"},
+{id:"1b",speaker:"Emre Hızlı",title:"Modern Angular",room:"Akdeniz",lang:"en"},
+{id:"1c",speaker:"Levent Kantaroğlu",title:"Beyond the Chatbox: Dynamic GenUI with Flutter & Maps",room:"Ege",lang:"en"},
+{id:"1d",speaker:"Omar Elcircevi",title:"Retrieval Is All You Need (Almost)",room:"Karadeniz",lang:"en"},
+{id:"1e",speaker:"Emre Özyörük",title:"Gemma'ya İzmirce Öğrettim: Kendi Modelini Kendi Laptopunda Eğitmek",room:"Marmara",lang:"tr",en:"I Taught Gemma İzmir Turkish: Train Your Own Model on Your Laptop"}]},
+{time:"11:30",end:"12:00",dur:"30 dk / min",talks:[
+{id:"2a",speaker:"Nadir Kumbasar",title:"Feature Store'dan Inference'a: Uçtan Uca ML Platform Tasarımı ve Trilyon Token İşleyen LLM'leri Nasıl Optimize Ettik?",room:"Anadolu",lang:"tr",en:"From Feature Store to Inference: End-to-End ML Platform Design & Optimizing Trillion-Token LLMs"},
+{id:"2b",speaker:"Alper Doğan",title:"AI-Powered Transformation: Reimagining Enterprise Modernization",room:"Akdeniz",lang:"en"},
+{id:"2c",speaker:"Esra Kadah",title:"Backyard Barista: Flutter & Cloud Run ile Multiplayer AI Oyunu",room:"Ege",lang:"tr",en:"Backyard Barista: Multiplayer AI Game with Flutter & Cloud Run"},
+{id:"2d",speaker:"Bedirhan Gül",title:"Algının Diktatörlüğü: AI ile Ürün Geliştirirken Temsil ve Gerçeklik",room:"Karadeniz",lang:"tr",en:"The Dictatorship of Perception: Representation vs. Reality in AI Product Development"},
+{id:"2e",speaker:"Burak Teke",title:"Managed Agents in Practice: Running AI Agents without Building the Infrastructure",room:"Marmara",lang:"en"}]},
+{time:"12:15",end:"12:45",dur:"30 dk / min",talks:[
+{id:"3a",speaker:"Burak Pastırmacı",title:"Building Real-Time Voice & Vision Agents with Gemini Live API",room:"Anadolu",lang:"en"},
+{id:"3b",speaker:"Oğuzhan Aslan",title:"Model is Not Enough: Managing Quality Gates, Intent Debt, and the Outer Loop",room:"Akdeniz",lang:"en"},
+{id:"3c",speaker:"Maxim Kachinkin",title:"The New Bottleneck: How AI Changed Mobile Development",room:"Ege",lang:"en"},
+{id:"3d",speaker:"Hamza Özgören",title:"B2B Marketing in the Age of AI",room:"Karadeniz",lang:"en"},
+{id:"3e",speaker:"Elif İrem Külcü",title:"Hayatımızı Otomatik Pilota Almak",room:"Marmara",lang:"tr",en:"Putting Our Lives on Autopilot"}]},
+{time:"13:00",end:"13:30",dur:"30 dk / min",talks:[
+{id:"4a",speaker:"Prof. Dr. Sinan Alper",title:"Psikologlar Oyun Geliştirirse: Yapay Zekâ ile Yeni Olanaklar",room:"Anadolu",lang:"tr",en:"When Psychologists Build Games: New Possibilities with AI"},
+{id:"4b",speaker:"A. Enes Turan",title:"Kubernetes for AI at Scale: Building the Next Generation of AI Infrastructure",room:"Akdeniz",lang:"en"},
+{id:"4c",speaker:"Onur Yılmaz",title:"Reklamdan Satışa bir Yapay Zekâ Sistemi Nasıl Kurduk?",room:"Ege",lang:"tr",en:"How We Built an AI System from Ads to Sales"},
+{id:"4d",speaker:"Ezgi Erdem",title:"You Can Build Anything Now. Who Will Use It?",room:"Karadeniz",lang:"en"},
+{id:"4e",speaker:"Çiğdem Kadakoğlu",title:"Zero Trust Architecture for Azure Key Vault Management & Integration",room:"Marmara",lang:"en"}]},
+{time:"13:30",end:"14:00",dur:"30 dk / min",shared:true,talks:[{id:"lunch",speaker:"Öğle Yemeği & Networking / Lunch & Networking",title:"",room:"Tümü / All"}]},
+{time:"14:00",end:"14:45",dur:"45 dk / min",talks:[
+{id:"5a",speaker:"Prof. Dr. Aytuğ Onan",title:"Büyük Dil Modellerinin Ötesinde: Üretken Yapay Zekânın Bugünü ve Geleceği",room:"Anadolu",lang:"tr",en:"Beyond Large Language Models: The Present and Future of Generative AI"},
+{id:"5b",speaker:"Batuhan Güngör",title:"Beyond Coding Agents: Building an Agentic Software Delivery Pipeline",room:"Akdeniz",lang:"en"},
+{id:"5c",speaker:"Koray Durudoğan",title:"From 1 to 1M Requests: Designing High-Traffic Systems",room:"Ege",lang:"en"},
+{id:"5d",speaker:"Chiraz Chahbani",title:"Vibe Coding: From Idea to Reality",room:"Karadeniz",lang:"en"},
+{id:"5e",speaker:"Ali Can Gündüz",title:"Yapay Zekâ Çağının Yeni Mesleği: Inference Engineering",room:"Marmara",lang:"tr",en:"The New Profession of the AI Era: Inference Engineering"}]},
+{time:"15:00",end:"15:30",dur:"30 dk / min",talks:[
+{id:"6a",speaker:"Prof. Dr. Mehmet Gökay Özerim",title:"Your AI, Our Future: Is AI Making Us More Individual or More Collective?",room:"Anadolu",lang:"en"},
+{id:"6b",speaker:"Cengiz Cemal Mataracı",title:"ChaosOPS with AI: From Failure to Fix?",room:"Akdeniz",lang:"en"},
+{id:"6c",speaker:"Mert Metin",title:"Securing AI Applications: High-Impact Risks from the OWASP AI",room:"Ege",lang:"en"},
+{id:"6d",speaker:"Ertekin Özturgut",title:"Toyota Türkiye'nin AI Dönüşümünden Dersler ve Rotamız",room:"Karadeniz",lang:"tr",en:"Lessons from Toyota Turkey's AI Transformation & Our Roadmap"},
+{id:"6e",speaker:"Ege Kaan Işık",title:"Beyond the Cloud: High-Performance On-Device Web LLM Inference with LiteRT-LM",room:"Marmara",lang:"en"}]},
+{time:"15:30",end:"15:50",dur:"20 dk / min",shared:true,talks:[{id:"net2",speaker:"Networking Molası / Networking Break",title:"",room:"Tümü / All"}]},
+{time:"15:50",end:"16:30",dur:"40 dk / min",talks:[
+{id:"7a",speaker:"Özgür Salgıncı",title:"The Agent Operating System",room:"Anadolu",lang:"en"},
+{id:"7b",speaker:"Önder Ceylan",title:"SWE-in-a-team: a Coding Benchmark for Software Factories",room:"Akdeniz",lang:"en"},
+{id:"7c",speaker:"Mert Polat",title:"The Day We Killed 100% of Our Pods: Self-Service Chaos Engineering for 1000+ Microservices at a Bank",room:"Ege",lang:"en"},
+{id:"7d",speaker:"Selcan Atak",title:"From LLMs to Production Recommendation Systems",room:"Karadeniz",lang:"en"},
+{id:"7e",speaker:"Ziya Bozlar",title:"From Tutorials to Production: Becoming a Software Engineer While Still a Student",room:"Marmara",lang:"en"}]},
+{time:"16:45",end:"17:15",dur:"30 dk / min",talks:[
+{id:"8a",speaker:"Dr. Suphi Uçar",title:"Geliştiriciler için AI Çağında Hayatta Kalma Rehberi",room:"Anadolu",lang:"tr",en:"A Developer's Survival Guide in the Age of AI"},
+{id:"8b",speaker:"Kürşat Dinç",title:"Prodüksiyonda AI Agent'lar: Chatbot Ekosisteminde Altyapı ve Gözlemlenebilirlik",room:"Akdeniz",lang:"tr",en:"AI Agents in Production: Infrastructure & Observability in the Chatbot Ecosystem"},
+{id:"8c",speaker:"Mert Can Altın",title:"Interpreter'dan AOT'ye: Ata-Validator Zod Neden Yavaştı, Hızlı Bir Validator Nasıl Yazılır?",room:"Ege",lang:"tr",en:"From Interpreter to AOT: Why Zod Was Slow & How to Write a Fast Validator"},
+{id:"8d",speaker:"Şenay Yağmur Efe",title:"Kod Çalışıyor, Peki Ürün Hazır mı? Geliştiricilerin Gözden Kaçırdığı Veri, AI ve Fikri Mülkiyet Riskleri",room:"Karadeniz",lang:"tr",en:"The Code Works, But Is the Product Ready? Data, AI & IP Risks Developers Miss"},
+{id:"8e",speaker:"Yaşar Karakaya",title:"TBD",room:"Marmara",lang:"en"}]},
+{time:"17:15",end:"17:45",dur:"30 dk / min",shared:true,talks:[{id:"close",speaker:"Kapanış & Çekiliş / Closing & Raffle",title:"",room:"Tümü / All"}]}
 ];
 
 let picks;
@@ -206,7 +209,7 @@ savePicks();renderFull();renderRotam();
 
 function renderFull(){
 const el=document.getElementById('full');
-let h='<p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;text-align:center">Konuşmaya dokun → rotana ekle/çıkar</p>';
+let h='<p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;text-align:center">Tap to add/remove · Dokun ekle/çıkar</p>';
 SCHEDULE.forEach(slot=>{
 h+=`<div class="time-block"><div class="time-header">${slot.time} – ${slot.end} <span class="dur">${slot.dur}</span></div>`;
 slot.talks.forEach(t=>{
@@ -214,7 +217,9 @@ const on=picks.has(t.id);const isShared=slot.shared;
 const cls=on&&!isShared?'talk-item talk-pick':'talk-item';
 const badge=on&&!isShared?' <span class="pick-badge">Rotam</span>':'';
 const toggleBtn=isShared?'':`<button class="talk-toggle ${on?'on':''}" onclick="event.stopPropagation();toggle('${t.id}','${slot.time}')">${on?'✓':'+'}</button>`;
-h+=`<div class="${cls}" onclick="toggle('${t.id}','${slot.time}')"><div class="talk-room">${t.room}</div><div class="talk-info"><div class="talk-name">${t.speaker}${badge}</div>${t.title?`<div class="talk-title">${t.title}</div>`:''}</div>${toggleBtn}</div>`;
+const langTag=t.lang?`<div class="talk-lang">likely in ${t.lang==='tr'?'🇹🇷':'🇬🇧'}</div>`:'';
+const transLine=t.en?`<div class="talk-trans">${t.en}</div>`:'';
+h+=`<div class="${cls}" onclick="toggle('${t.id}','${slot.time}')"><div class="talk-room">${t.room}</div><div class="talk-info"><div class="talk-name">${t.speaker}${badge}</div>${t.title?`<div class="talk-title">${t.title}</div>`:''}${langTag}${transLine}</div>${toggleBtn}</div>`;
 });h+='</div>'});
 el.innerHTML=h;
 }
@@ -223,7 +228,7 @@ function renderRotam(){
 const el=document.getElementById('program');
 const count=[...picks].filter(id=>!['reg','key','lunch','net2','close'].includes(id)).length;
 document.getElementById('rotamCount').textContent=count?`(${count})`:'';
-let h='<div class="section-title">Senin Rotanın</div>';
+let h='<div class="section-title">Senin Rotanın / Your Route</div>';
 let hasAny=false;
 SCHEDULE.forEach(slot=>{
 const selected=slot.talks.filter(t=>picks.has(t.id));
@@ -233,12 +238,14 @@ const hasConflict=!slot.shared&&selected.length>1;
 toShow.forEach(t=>{
 hasAny=true;const isNet=slot.shared;
 h+=`<div class="slot ${hasConflict?'slot-conflict':''}"><div class="slot-time">${slot.time}</div><div class="slot-content"><div class="slot-speaker">${t.speaker}</div>`;
-if(t.title)h+=`<div class="slot-talk">${t.title}</div>`;
+if(t.title){h+=`<div class="slot-talk">${t.title}</div>`;
+if(t.lang)h+=`<div class="talk-lang">likely in ${t.lang==='tr'?'🇹🇷':'🇬🇧'}</div>`;
+if(t.en)h+=`<div class="talk-trans">${t.en}</div>`}
 h+=`<span class="slot-room ${isNet?'slot-net':''}">${t.room}</span>`;
-if(hasConflict)h+=`<div class="conflict-warn">⚠ ${selected.length} konuşma çakışıyor — birini seçmen gerekecek</div>`;
+if(hasConflict)h+=`<div class="conflict-warn">⚠ ${selected.length} talks conflict — pick one / ${selected.length} konuşma çakışıyor — birini seç</div>`;
 h+=`</div>${isNet?'':`<button class="rm-btn" onclick="confirmRemove('${t.id}','${t.speaker.replace(/'/g,"\\'")}')">−</button>`}</div>`});
 });
-if(!hasAny)h+='<div class="empty-state">Henüz konuşma seçmedin.<br>Full Program tabından rotanı oluştur!</div>';
+if(!hasAny)h+='<div class="empty-state">Henüz konuşma seçmedin.<br>You haven\'t picked any talks yet.<br><br>Program tabından rotanı oluştur!<br>Build your route from the Program tab!</div>';
 el.innerHTML=h;
 }
 
@@ -254,7 +261,7 @@ window.scrollTo(0,0);
 
 function confirmRemove(id,name){
 const ov=document.createElement('div');ov.className='confirm-overlay';
-ov.innerHTML=`<div class="confirm-box"><div class="prompt"><strong>${name}</strong> rotandan çıkarılsın mı?</div><div class="confirm-btns"><button class="btn-y" id="cfY">[Y] evet</button><button class="btn-n" id="cfN">[n] hayır</button></div></div>`;
+ov.innerHTML=`<div class="confirm-box"><div class="prompt">Remove <strong>${name}</strong> from your route?<br><strong>${name}</strong> rotandan çıkarılsın mı?</div><div class="confirm-btns"><button class="btn-y" id="cfY">[Y] yes/evet</button><button class="btn-n" id="cfN">[n] no/hayır</button></div></div>`;
 document.body.appendChild(ov);
 ov.addEventListener('click',e=>{if(e.target===ov){ov.remove()}});
 document.getElementById('cfY').onclick=()=>{picks.delete(id);savePicks();renderFull();renderRotam();ov.remove()};
