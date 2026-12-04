@@ -74,6 +74,9 @@ body{font-family:'Roboto',system-ui,sans-serif;background:var(--bg);color:var(--
 .empty-state{text-align:center;padding:48px 20px;color:var(--text-muted);font-size:14px}
 .rotam-count{font-size:12px;font-weight:500;color:var(--blue);margin-left:2px}
 
+.slot-conflict{border-left:3px solid #d93025;padding-left:9px}
+.conflict-warn{font-size:11px;color:#d93025;font-weight:500;margin-top:4px}
+@media(prefers-color-scheme:dark){.conflict-warn{color:#f28b82}.slot-conflict{border-left-color:#f28b82}}
 .rm-btn{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:none;color:var(--text-muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:2px}
 .rm-btn:hover,.rm-btn:active{border-color:#d93025;color:#d93025;background:#fce8e6}
 
@@ -197,7 +200,7 @@ function savePicks(){try{localStorage.setItem('devfest-public-picks',JSON.string
 function toggle(id,slotTime){
 const slot=SCHEDULE.find(s=>s.time===slotTime);
 if(slot&&slot.shared)return;
-if(picks.has(id)){picks.delete(id)}else{if(slot)slot.talks.forEach(t=>picks.delete(t.id));picks.add(id)}
+if(picks.has(id)){picks.delete(id)}else{picks.add(id)}
 savePicks();renderFull();renderRotam();
 }
 
@@ -226,11 +229,13 @@ SCHEDULE.forEach(slot=>{
 const selected=slot.talks.filter(t=>picks.has(t.id));
 if(selected.length===0&&!slot.shared)return;
 const toShow=slot.shared?slot.talks:selected;
+const hasConflict=!slot.shared&&selected.length>1;
 toShow.forEach(t=>{
 hasAny=true;const isNet=slot.shared;
-h+=`<div class="slot"><div class="slot-time">${slot.time}</div><div class="slot-content"><div class="slot-speaker">${t.speaker}</div>`;
+h+=`<div class="slot ${hasConflict?'slot-conflict':''}"><div class="slot-time">${slot.time}</div><div class="slot-content"><div class="slot-speaker">${t.speaker}</div>`;
 if(t.title)h+=`<div class="slot-talk">${t.title}</div>`;
 h+=`<span class="slot-room ${isNet?'slot-net':''}">${t.room}</span>`;
+if(hasConflict)h+=`<div class="conflict-warn">⚠ ${selected.length} konuşma çakışıyor — birini seçmen gerekecek</div>`;
 h+=`</div>${isNet?'':`<button class="rm-btn" onclick="confirmRemove('${t.id}','${t.speaker.replace(/'/g,"\\'")}')">−</button>`}</div>`});
 });
 if(!hasAny)h+='<div class="empty-state">Henüz konuşma seçmedin.<br>Full Program tabından rotanı oluştur!</div>';
